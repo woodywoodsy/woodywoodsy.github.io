@@ -1131,6 +1131,13 @@ body.lb-open{ overflow: hidden; }
   .cats > .cat:last-child:nth-child(odd){ grid-column: 1 / -1; }
 }
 
+/* mid widths (small tablets): six tabs sit as an even 3×2 grid,
+   so no tab is left alone on its own row */
+@media (min-width: 521px) and (max-width: 767px){
+  .cats{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cat{ justify-content: center; padding: 11px 10px; }
+}
+
 @media (max-width: 430px){
   .btn{ padding: 16px 20px; }
   .cat{ gap: 7px; }
