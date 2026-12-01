@@ -552,6 +552,12 @@ button{ font: inherit; color: inherit; }
 .thumbs.thumbs-tray img{ aspect-ratio: 1 / 1; }
 .thumbs.thumbs-tray .thumb-wide img{ object-fit: contain; background: var(--paper); }
 
+/* Collection 11 — 자개 꽃 타원형 트레이: 세로로 긴 타원 컷,
+   트레이 테두리가 좌우로 잘리지 않도록 6:7 / 4:5로 담는다 */
+.media-main.media-oval img{ aspect-ratio: 6 / 7; }
+.thumbs.thumbs-portrait{ grid-template-columns: repeat(2, 1fr); }
+.thumbs.thumbs-portrait img{ aspect-ratio: 4 / 5; }
+
 /* Collection 05 — the flower rim sits close to both edges of the frame,
    so this photo is shown whole: no edge fade, no crop, at any size. */
 .media-main.media-soban{
@@ -694,6 +700,12 @@ button{ font: inherit; color: inherit; }
 
 .detail-figure{ margin: 0; }
 
+/* 한 칸에 사진 두 장을 세로로 쌓는 상세 컷 */
+.detail-stack{
+  display: grid;
+  gap: clamp(8px, 1vw, 12px);
+}
+
 .detail-media{
   display: block;
   width: 100%;
@@ -768,6 +780,18 @@ button{ font: inherit; color: inherit; }
   width: 6px;
   height: 1px;
   background: var(--wood-soft);
+}
+
+/* Edge-faded photo boxes (mask). The legacy -webkit-mask-composite keyword can
+   let a masked element paint over its overflow area in some Chromium builds,
+   so the box is clipped to its own border box as well: the soft fade stays
+   inside the column (Collection 03's side photo showed a faint spill). */
+.frame,
+.media-main,
+.thumbs button,
+.detail-media{
+  -webkit-clip-path: inset(0);
+  clip-path: inset(0);
 }
 
 /* ── studio ──────────────────────────────────────────────── */
