@@ -547,6 +547,11 @@ button{ font: inherit; color: inherit; }
 /* two-photo sets keep the strip even (Collection 04) */
 .thumbs.thumbs-2{ grid-template-columns: repeat(2, 1fr); }
 
+/* Collection 02 — 상단 대표 3장: 정사각 컷은 그대로, 5:4 컷은 잘리지 않게 담는다 */
+.thumbs.thumbs-tray{ grid-template-columns: repeat(2, 1fr); }
+.thumbs.thumbs-tray img{ aspect-ratio: 1 / 1; }
+.thumbs.thumbs-tray .thumb-wide img{ object-fit: contain; background: var(--paper); }
+
 /* Collection 05 — the flower rim sits close to both edges of the frame,
    so this photo is shown whole: no edge fade, no crop, at any size. */
 .media-main.media-soban{
@@ -644,6 +649,126 @@ button{ font: inherit; color: inherit; }
 }
 
 .collection-copy .btn{ margin-top: 34px; }
+
+/* ── collection detail ─────────────────────────────────────
+   가격·기본 정보 아래에 이어지는 상세 설명 블록.
+   다른 작품(01~10)도 같은 마크업을 그대로 쓰면 된다.
+   .collection-detail > .detail-head / .detail-row / .detail-note
+   사진은 .detail-figure 안의 .detail-media 버튼으로 라이트박스에 연결한다. */
+.collection-detail{
+  order: 3;
+  grid-column: 1 / -1;
+  padding-top: clamp(34px, 4vw, 54px);
+  border-top: 1px solid var(--line);
+}
+
+.detail-head{ max-width: 62ch; }
+.detail-head .eyebrow{ margin-bottom: 16px; }
+
+.detail-title{
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.1vw, 1.62rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.detail-lead{
+  margin: 16px 0 0;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.detail-row{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 34px);
+  margin-top: clamp(38px, 5vw, 64px);
+  align-items: center;
+}
+
+.detail-figure{ margin: 0; }
+
+.detail-media{
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  cursor: zoom-in;
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 86%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 86%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
+  mask-composite: intersect;
+}
+.detail-media img{
+  width: 100%;
+  height: auto;
+}
+
+.detail-figure figcaption{
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  letter-spacing: .01em;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.detail-subtitle{
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.08rem, 1.5vw, 1.24rem);
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.detail-copy p{
+  margin: 14px 0 0;
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.detail-copy strong{ font-weight: 500; color: var(--ink-body); }
+
+.detail-note{
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: clamp(20px, 2.4vw, 28px) 0 0;
+  border-top: 1px solid var(--line-soft);
+  list-style: none;
+}
+.detail-note li{
+  position: relative;
+  padding-left: 15px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+.detail-note li + li{ margin-top: 8px; }
+.detail-note li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .78em;
+  width: 6px;
+  height: 1px;
+  background: var(--wood-soft);
+}
 
 /* ── studio ──────────────────────────────────────────────── */
 .section-studio{
@@ -1016,6 +1141,18 @@ body.lb-open{ overflow: hidden; }
   }
   .collection-reverse .collection-media{ order: 2; }
   .collection-reverse .collection-copy{ order: 1; }
+
+  /* 상세 설명(.collection-detail)이 붙은 작품은 가격 칸이 sticky로 남지 않는다.
+     sticky 칸은 그리드 한 칸 안에서만 붙어 있어야 하는데, 크롬은 그리드 컨테이너
+     높이 전체를 기준으로 잡아 아래 상세 블록 위로 겹쳐 내려온다. */
+  .collection.has-detail .collection-copy{ position: static; }
+
+  .detail-row{
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    gap: clamp(36px, 5vw, 72px);
+  }
+  .detail-row.is-flipped .detail-figure{ order: 2; }
+  .detail-copy{ max-width: 46ch; }
 
   .studio-inner{
     grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
