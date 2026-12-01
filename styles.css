@@ -1136,6 +1136,8 @@ body.lb-open{ overflow: hidden; }
 @media (min-width: 521px) and (max-width: 767px){
   .cats{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .cat{ justify-content: center; padding: 11px 10px; }
+  /* seven tabs in a 3×3 grid: the last one takes the whole row */
+  .cats > .cat:last-child{ grid-column: 1 / -1; }
 }
 
 @media (max-width: 430px){
