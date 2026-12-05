@@ -348,6 +348,13 @@ button{ font: inherit; color: inherit; }
   padding: 0;
   border: 0;
   box-shadow: none;
+}
+.frame img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 58%;
+  filter: none;
   -webkit-mask-image:
     linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%),
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 9%),
@@ -358,13 +365,6 @@ button{ font: inherit; color: inherit; }
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 9%),
     linear-gradient(to top, rgba(0,0,0,0) 0, #000 9%);
   mask-composite: intersect;
-}
-.frame img{
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 100% 58%;
-  filter: none;
 }
 
 .hero-figure figcaption{
@@ -513,6 +513,13 @@ button{ font: inherit; color: inherit; }
   box-shadow: none;
   overflow: hidden;
   cursor: zoom-in;
+}
+.media-main img{
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease);
+  filter: none;
   -webkit-mask-image:
     linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
@@ -521,13 +528,6 @@ button{ font: inherit; color: inherit; }
     linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
   mask-composite: intersect;
-}
-.media-main img{
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  transition: transform 1.4s var(--ease);
-  filter: none;
 }
 .media-main.media-wide img{ aspect-ratio: 5 / 4; }
 .media-main.media-square img{ aspect-ratio: 1 / 1; }
@@ -551,6 +551,12 @@ button{ font: inherit; color: inherit; }
   background: none;
   overflow: hidden;
   cursor: zoom-in;
+}
+.thumbs img{
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
   -webkit-mask-image:
     linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
@@ -559,12 +565,6 @@ button{ font: inherit; color: inherit; }
     linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
   mask-composite: intersect;
-}
-.thumbs img{
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  transition: transform 1.2s var(--ease);
 }
 .thumbs button:hover img{ transform: scale(1.03); }
 
@@ -588,23 +588,11 @@ button{ font: inherit; color: inherit; }
    being eaten by the mask. */
 .media-main.media-soban{
   background: var(--paper-mat);
-  -webkit-mask-image:
-    linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
-  mask-composite: intersect;
 }
 .media-main.media-soban img{
   aspect-ratio: 1080 / 1304;
   object-fit: contain;
   background: var(--paper-mat);
-}
-.media-main.media-soban:hover img{ transform: none; }
-
-.thumbs.thumbs-soban button{
   -webkit-mask-image:
     linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%),
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
@@ -614,10 +602,21 @@ button{ font: inherit; color: inherit; }
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
   mask-composite: intersect;
 }
+.media-main.media-soban:hover img{ transform: none; }
+
+
 .thumbs.thumbs-soban img{
   aspect-ratio: 1 / 1;
   object-fit: contain;
   background: var(--paper-mat);
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
+  mask-composite: intersect;
 }
 
 /* Collection 06 — square studio shots of the cup covers: whole frame, no crop */
@@ -792,6 +791,10 @@ button{ font: inherit; color: inherit; }
   background: none;
   overflow: hidden;
   cursor: zoom-in;
+}
+.detail-media img{
+  width: 100%;
+  height: auto;
   -webkit-mask-image:
     linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
@@ -801,12 +804,9 @@ button{ font: inherit; color: inherit; }
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
   mask-composite: intersect;
 }
-.detail-media img{
-  width: 100%;
-  height: auto;
-}
 
-/* the keyboard focus ring on the photo buttons sits outside the fade */
+/* the fade lives on the image, so the keyboard focus ring on the button that
+   holds it is drawn cleanly on the ground outside the photo */
 .media-main:focus-visible,
 .thumbs button:focus-visible,
 .detail-media:focus-visible{
@@ -868,14 +868,16 @@ button{ font: inherit; color: inherit; }
   background: var(--wood-soft);
 }
 
-/* Edge-faded photo boxes (mask). The legacy -webkit-mask-composite keyword can
-   let a masked element paint over its overflow area in some Chromium builds,
-   so the box is clipped to its own border box as well: the soft fade stays
-   inside the column (Collection 02's side photo showed a faint spill). */
-.frame,
-.media-main,
-.thumbs button,
-.detail-media{
+/* Edge-faded photos (mask). The legacy -webkit-mask-composite keyword can let a
+   masked element paint over its overflow area in some Chromium builds, so the
+   image is clipped to its own box as well: the soft fade stays inside the
+   column (Collection 02's side photo showed a faint spill). The fade sits on
+   the image, not the button that holds it, so the keyboard focus ring around
+   that button is never dimmed by the mask. */
+.frame img,
+.media-main img,
+.thumbs img,
+.detail-media img{
   -webkit-clip-path: inset(0);
   clip-path: inset(0);
 }
