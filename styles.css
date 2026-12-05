@@ -762,6 +762,15 @@ button{ font: inherit; color: inherit; }
   height: auto;
 }
 
+/* the 1px photo hairline above is also an `outline`, and it would otherwise
+   beat the keyboard focus ring on these buttons — the focus ring wins here */
+.media-main:focus-visible,
+.thumbs button:focus-visible,
+.detail-media:focus-visible{
+  outline: 2px solid var(--wood);
+  outline-offset: 4px;
+}
+
 .detail-figure figcaption{
   margin-top: 12px;
   font-size: 13.5px;
