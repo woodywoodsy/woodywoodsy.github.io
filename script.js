@@ -55,6 +55,7 @@
   /* ── collection categories ────────────────────────────── */
   var cats = document.getElementById('cats');
   var catItems = Array.prototype.slice.call(document.querySelectorAll('.collection-item'));
+  var workCards = Array.prototype.slice.call(document.querySelectorAll('.work-card'));
   var catStatus = document.getElementById('catsStatus');
 
   function markFirstVisible() {
@@ -65,17 +66,30 @@
     });
   }
 
-  function filterCollection(key, label) {
+  /* the index grid mirrors the filter. On a two-column phone grid an odd
+     number of visible cards leaves one card alone on the last row, so it is
+     centred instead of hanging on the left edge. */
+  function syncWorkCards(key) {
     var shown = 0;
+    var last = null;
+    workCards.forEach(function (card) {
+      var on = key === 'all' || card.getAttribute('data-category') === key;
+      card.hidden = !on;
+      if (on) { shown++; last = card; }
+    });
+    workCards.forEach(function (card) {
+      card.classList.toggle('is-lone', card === last && shown % 2 === 1);
+    });
+  }
+
+  function filterCollection(key, label) {
     catItems.forEach(function (item) {
       var on = key === 'all' || item.getAttribute('data-category') === key;
       item.hidden = !on;
-      if (on) {
-        item.classList.add('is-visible');
-        shown++;
-      }
+      if (on) item.classList.add('is-visible');
     });
     markFirstVisible();
+    syncWorkCards(key);
 
     var buttons = cats.querySelectorAll('.cat');
     Array.prototype.forEach.call(buttons, function (btn) {
@@ -84,16 +98,17 @@
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
-    if (catStatus) catStatus.textContent = label + ' ' + shown + '점을 보고 있습니다.';
+    if (catStatus) catStatus.textContent = label + ' 작품을 보고 있습니다.';
   }
 
   if (cats && catItems.length) {
     markFirstVisible();
+    syncWorkCards('all');
     cats.addEventListener('click', function (e) {
       var btn = e.target.closest('.cat');
       if (!btn) return;
       var key = btn.getAttribute('data-filter');
-      var label = (btn.textContent || '').replace(/\s*\d+\s*$/, '').trim();
+      var label = btn.getAttribute('data-label') || (btn.textContent || '').trim();
       filterCollection(key, label);
     });
   }

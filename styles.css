@@ -403,6 +403,9 @@ button{ font: inherit; color: inherit; }
   margin-bottom: clamp(30px, 3.6vw, 48px);
 }
 
+/* the index grid should start right under the tabs */
+#work .section-head{ margin-bottom: clamp(22px, 3vw, 34px); }
+
 /* visually hidden, still read by screen readers */
 .sr-only{
   position: absolute;
@@ -418,29 +421,35 @@ button{ font: inherit; color: inherit; }
 /* ── collection categories ───────────────────────────────── */
 .cats{
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
-  margin: 0 0 clamp(40px, 5vw, 64px);
-  padding-bottom: clamp(16px, 2.2vw, 24px);
-  border-bottom: 1px solid var(--line);
+  margin: 0 0 clamp(14px, 1.8vw, 20px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--pad);
 }
+.cats::-webkit-scrollbar{ display: none; }
 
 .cat{
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  min-height: 44px;
-  padding: 11px 16px;
+  align-items: center;
+  flex: none;
+  min-height: 40px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink-soft);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: .03em;
+  letter-spacing: .02em;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
+  scroll-snap-align: start;
   transition: background .35s var(--ease), color .35s var(--ease),
               border-color .35s var(--ease);
 }
@@ -448,28 +457,151 @@ button{ font: inherit; color: inherit; }
   border-color: rgba(35,31,28,.42);
   color: var(--ink);
 }
+.cat:focus-visible{
+  outline: 2px solid var(--wood);
+  outline-offset: 2px;
+}
 .cat.is-active{
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
 }
-.cat-count{
-  font-size: 12.5px;
-  font-weight: 400;
-  letter-spacing: .04em;
-  line-height: 1.2;
+
+/* on phones the strip runs edge to edge so the chips can slide past the page padding */
+@media (max-width: 899px){
+  .cats{
+    margin-inline: calc(var(--pad) * -1);
+    padding: 2px var(--pad) 3px;
+    /* a chip that runs off the edge fades instead of being cut hard */
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 18px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 18px), transparent 100%);
+  }
+}
+
+/* ── work index · 한눈에 보는 작품 목록 ──────────────────── */
+.work-index{ margin-bottom: clamp(56px, 7.5vw, 100px); }
+
+.work-index-note{
+  margin: 0 0 clamp(13px, 1.6vw, 18px);
+  font-size: 13.5px;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  color: var(--ink-muted);
+}
+
+.work-index-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.work-card{
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line-soft);
+  background: var(--paper-mat);
+  transition: border-color .4s var(--ease);
+}
+.work-card[hidden]{ display: none; }
+.work-card:hover{ border-color: rgba(35,31,28,.32); }
+.work-card:focus-visible{
+  outline: 2px solid var(--wood);
+  outline-offset: 3px;
+}
+
+.work-card-thumb{
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--paper);
+}
+.work-card-thumb img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 1.2s var(--ease);
+}
+.work-card:hover .work-card-thumb img{ transform: scale(1.03); }
+
+.work-card-body{
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 2px;
+  padding: 11px 12px 13px;
+}
+
+.work-card-no{
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .12em;
+  color: var(--wood);
+  font-variant-numeric: tabular-nums;
+}
+
+.work-card-name{
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink);
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.work-card-price{
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
-.cat.is-active .cat-count{ color: rgba(247,245,240,.7); }
+
+/* an odd number of cards in the two-column phone grid: centre the last one */
+@media (max-width: 679px){
+  .work-card.is-lone{
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 5px);
+  }
+}
+
+@media (min-width: 680px){
+  .work-index-grid{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 20px);
+  }
+  .work-card-body{ padding: 13px 15px 15px; }
+  .work-card-name{ font-size: 16px; }
+  .work-card-price{ font-size: 13.5px; }
+}
+
+@media (min-width: 900px){
+  .work-index-grid{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 1.9vw, 24px);
+  }
+  .work-card-name{ font-size: 16.5px; }
+}
 
 /* ── collection ──────────────────────────────────────────── */
+.collection-list{
+  border-top: 1px solid var(--line);
+  padding-top: clamp(52px, 6.5vw, 88px);
+}
+
 .collection{
   display: grid;
   grid-template-columns: 1fr;
   gap: clamp(30px, 4.5vw, 64px);
   align-items: start;
 }
+.collection-item{ scroll-margin-top: 96px; }
 .collection-item[hidden]{ display: none; }
 /* every visible item except the first one shown gets the gallery rhythm */
 .collection-item:not(.is-first):not([hidden]){
@@ -1260,25 +1392,8 @@ body.lb-open{ overflow: hidden; }
   .head-actions .ig-link span{ display: none; }
 }
 
-@media (max-width: 520px){
-  .cats{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .cat{ justify-content: center; padding: 11px 10px; }
-  /* an odd number of tabs: the last one takes the whole row, no empty cell */
-  .cats > .cat:last-child:nth-child(odd){ grid-column: 1 / -1; }
-}
-
-/* mid widths (small tablets): six tabs sit as an even 3×2 grid,
-   so no tab is left alone on its own row */
-@media (min-width: 521px) and (max-width: 767px){
-  .cats{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .cat{ justify-content: center; padding: 11px 10px; }
-  /* seven tabs in a 3×3 grid: the last one takes the whole row */
-  .cats > .cat:last-child{ grid-column: 1 / -1; }
-}
-
 @media (max-width: 430px){
   .btn{ padding: 16px 20px; }
-  .cat{ gap: 7px; }
   .species-strip{ font-size: 13px; letter-spacing: .12em; gap: 10px 12px; }
   .contact-note{ font-size: 13px; letter-spacing: .08em; padding-inline: 6px; }
   .species-strip span:last-of-type,
