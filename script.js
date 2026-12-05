@@ -66,19 +66,10 @@
     });
   }
 
-  /* the index grid mirrors the filter. On a two-column phone grid an odd
-     number of visible cards leaves one card alone on the last row, so it is
-     centred instead of hanging on the left edge. */
+  /* the text index mirrors the filter: hidden rows drop out of the list */
   function syncWorkCards(key) {
-    var shown = 0;
-    var last = null;
     workCards.forEach(function (card) {
-      var on = key === 'all' || card.getAttribute('data-category') === key;
-      card.hidden = !on;
-      if (on) { shown++; last = card; }
-    });
-    workCards.forEach(function (card) {
-      card.classList.toggle('is-lone', card === last && shown % 2 === 1);
+      card.hidden = !(key === 'all' || card.getAttribute('data-category') === key);
     });
   }
 
