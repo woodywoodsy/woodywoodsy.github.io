@@ -712,6 +712,36 @@ button{ font: inherit; color: inherit; }
 
 .collection-copy .btn{ margin-top: 34px; }
 
+/* 작품 안에서 인스타그램 게시물로 이어지는 조용한 텍스트 링크.
+   버튼보다 한 단계 낮은 톤으로, 밑줄 하나와 작은 화살표만 쓴다. */
+.post-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 28px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--wood-soft);
+  color: var(--ink-body);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .015em;
+  line-height: 1.5;
+  text-decoration: none;
+  word-break: keep-all;
+  transition: color .4s var(--ease), border-color .4s var(--ease);
+}
+.post-link:hover{
+  color: var(--wood);
+  border-bottom-color: var(--wood);
+}
+.post-link-arrow{
+  font-size: 13px;
+  line-height: 1;
+  transform: translateY(-1px);
+  transition: transform .4s var(--ease);
+}
+.post-link:hover .post-link-arrow{ transform: translate(1px,-2px); }
+
 /* ── collection detail ─────────────────────────────────────
    가격·기본 정보 아래에 이어지는 상세 설명 블록.
    다른 작품(01~10)도 같은 마크업을 그대로 쓰면 된다.
