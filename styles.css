@@ -1,24 +1,25 @@
 /* ============================================================
    우디우시 WOODY_WOODSY
-   quiet gallery · washi paper #F7F5F0 · sumi ink #14110F
-   v2 · readability pass: crisp ink, larger type, solid weights
+   dark gallery · deep sumi ground #1E1B18 · warm chalk ink #EFECE6
+   v3 · theme 2 (dark) applied from render-work/theme-preview/dark.css
    ============================================================ */
 
 :root{
-  --paper:      #F7F5F0;
-  --paper-warm: #F1EDE4;
-  --paper-mat:  #FBFAF7;
+  --paper:      #1E1B18;   /* page ground — deep sumi          */
+  --paper-warm: #26221E;   /* secondary / contact / letterbox  */
+  --paper-mat:  #26221E;   /* photo letterbox mat              */
 
-  /* text — all high contrast on paper, no low-opacity ink */
-  --ink:        #14110F;   /* headings, prices, key lines   ~16:1 */
-  --ink-body:   #181412;   /* body copy                     ~15:1 */
-  --ink-soft:   #3E3732;   /* descriptions                  ~10:1 */
-  --ink-muted:  #4D443E;   /* secondary, captions            ~8:1 */
+  /* text — warm chalk on the dark ground, no faded low-opacity ink */
+  --ink:        #EFECE6;   /* headings, prices, key lines   ~14:1 */
+  --ink-body:   #EFECE6;   /* body copy                     ~14:1 */
+  --ink-soft:   #C9C0B6;   /* descriptions                   ~9:1 */
+  --ink-muted:  #B4AAA0;   /* secondary, captions           ~7.5:1 */
 
-  --wood:       #6B4A31;   /* accent text on paper           ~6.5:1 */
-  --wood-soft:  rgba(124,91,63,.28);
-  --line:       rgba(35,31,28,.16);
-  --line-soft:  rgba(35,31,28,.10);
+  --wood:       #D9B892;   /* accent (eyebrow, species)     ~8.6:1 */
+  --wood-soft:  rgba(217,184,146,.22);
+  --line:       rgba(239,236,230,.14);
+  --line-soft:  rgba(239,236,230,.09);
+  --hairline:   rgba(239,236,230,.10);  /* photo edge, straight and quiet */
 
   --display: "Gowun Batang", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
   --sans:    "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -46,14 +47,16 @@ body{
   overflow-x: clip;
 }
 
-/* washi grain, barely there — kept off text legibility */
+/* paper grain, barely there — inverted to a faint light tooth on the dark
+   ground, kept well off text legibility */
 body::before{
   content: "";
   position: fixed;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: .02;
+  opacity: .035;
+  filter: invert(1);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
   background-size: 180px 180px;
 }
@@ -144,7 +147,7 @@ button{ font: inherit; color: inherit; }
 .btn-ghost{
   --bg: transparent;
   --fg: var(--ink);
-  border-color: rgba(35,31,28,.35);
+  border-color: rgba(239,236,230,.34);
 }
 .btn-ghost:hover{
   --bg: transparent;
@@ -170,7 +173,7 @@ button{ font: inherit; color: inherit; }
   transition: background .5s var(--ease), box-shadow .5s var(--ease);
 }
 .site-head.is-stuck{
-  background: rgba(247,245,240,.94);
+  background: rgba(30,27,24,.92);
   backdrop-filter: blur(18px) saturate(115%);
   -webkit-backdrop-filter: blur(18px) saturate(115%);
   box-shadow: 0 1px 0 var(--line);
@@ -335,8 +338,10 @@ button{ font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
-/* frameless photo: no mat, no border, no box-shadow — the studio sweep of
-   the photo is graded to the paper, and the edges dissolve into it */
+/* frameless photo: no mat, no border, no box-shadow. The edge fade that
+   dissolved the studio sweep into the light paper would read as a hazy
+   halo on the dark ground, so the photo is a clean straight-edged block
+   with a whisper of a hairline to define the near-dark edges. */
 .frame{
   position: relative;
   height: clamp(280px, 40vh, 480px);
@@ -344,16 +349,8 @@ button{ font: inherit; color: inherit; }
   padding: 0;
   border: 0;
   box-shadow: none;
-  -webkit-mask-image:
-    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%),
-    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 9%),
-    linear-gradient(to top, rgba(0,0,0,0) 0, #000 9%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%),
-    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 9%),
-    linear-gradient(to top, rgba(0,0,0,0) 0, #000 9%);
-  mask-composite: intersect;
+  outline: 1px solid var(--hairline);
+  outline-offset: -1px;
 }
 .frame img{
   width: 100%;
@@ -454,7 +451,7 @@ button{ font: inherit; color: inherit; }
               border-color .35s var(--ease);
 }
 .cat:hover{
-  border-color: rgba(35,31,28,.42);
+  border-color: rgba(239,236,230,.42);
   color: var(--ink);
 }
 .cat:focus-visible{
@@ -509,14 +506,8 @@ button{ font: inherit; color: inherit; }
   box-shadow: none;
   overflow: hidden;
   cursor: zoom-in;
-  -webkit-mask-image:
-    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 86%, rgba(0,0,0,0) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 86%, rgba(0,0,0,0) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
-  mask-composite: intersect;
+  outline: 1px solid var(--hairline);
+  outline-offset: -1px;
 }
 .media-main img{
   width: 100%;
@@ -547,14 +538,8 @@ button{ font: inherit; color: inherit; }
   background: none;
   overflow: hidden;
   cursor: zoom-in;
-  -webkit-mask-image:
-    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
-  mask-composite: intersect;
+  outline: 1px solid var(--hairline);
+  outline-offset: -1px;
 }
 .thumbs img{
   width: 100%;
@@ -570,7 +555,7 @@ button{ font: inherit; color: inherit; }
 /* Collection 01 — 상단 대표 3장: 정사각 컷은 그대로, 5:4 컷은 잘리지 않게 담는다 */
 .thumbs.thumbs-tray{ grid-template-columns: repeat(2, 1fr); }
 .thumbs.thumbs-tray img{ aspect-ratio: 1 / 1; }
-.thumbs.thumbs-tray .thumb-wide img{ object-fit: contain; background: var(--paper); }
+.thumbs.thumbs-tray .thumb-wide img{ object-fit: contain; background: var(--paper-mat); }
 
 /* Collection 11 — 자개 꽃 타원형 트레이: 세로로 긴 타원 컷,
    트레이 테두리가 좌우로 잘리지 않도록 6:7 / 4:5로 담는다 */
@@ -581,21 +566,20 @@ button{ font: inherit; color: inherit; }
 /* Collection 03 — the flower rim sits close to both edges of the frame,
    so this photo is shown whole: no edge fade, no crop, at any size. */
 .media-main.media-soban{
-  -webkit-mask-image: none;
-  mask-image: none;
-  background: var(--paper);
+  outline: none;
+  background: var(--paper-mat);
 }
 .media-main.media-soban img{
   aspect-ratio: 1080 / 1304;
   object-fit: contain;
-  background: var(--paper);
+  background: var(--paper-mat);
 }
 .media-main.media-soban:hover img{ transform: none; }
 
 .thumbs.thumbs-soban img{
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  background: var(--paper);
+  background: var(--paper-mat);
 }
 
 /* Collection 06 — square studio shots of the cup covers: whole frame, no crop */
@@ -770,14 +754,8 @@ button{ font: inherit; color: inherit; }
   background: none;
   overflow: hidden;
   cursor: zoom-in;
-  -webkit-mask-image:
-    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 86%, rgba(0,0,0,0) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 86%, rgba(0,0,0,0) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
-  mask-composite: intersect;
+  outline: 1px solid var(--hairline);
+  outline-offset: -1px;
 }
 .detail-media img{
   width: 100%;
@@ -836,18 +814,6 @@ button{ font: inherit; color: inherit; }
   width: 6px;
   height: 1px;
   background: var(--wood-soft);
-}
-
-/* Edge-faded photo boxes (mask). The legacy -webkit-mask-composite keyword can
-   let a masked element paint over its overflow area in some Chromium builds,
-   so the box is clipped to its own border box as well: the soft fade stays
-   inside the column (Collection 02's side photo showed a faint spill). */
-.frame,
-.media-main,
-.thumbs button,
-.detail-media{
-  -webkit-clip-path: inset(0);
-  clip-path: inset(0);
 }
 
 /* ── making points (about) ──────────────────────────────── */
@@ -983,12 +949,13 @@ button{ font: inherit; color: inherit; }
 
 /* ── contact ─────────────────────────────────────────────── */
 .section-contact{
-  background: #231F1C;
+  background: #26221E;
+  border-top: 1px solid rgba(239,236,230,.10);
   color: #FAF8F4;
   text-align: center;
   padding-block: clamp(88px, 12vw, 168px);
 }
-.section-contact .eyebrow{ color: #E0B183; }
+.section-contact .eyebrow{ color: #D9B892; }
 
 .contact-inner{ max-width: 660px; }
 
@@ -1266,7 +1233,7 @@ body.lb-open{ overflow: hidden; }
     padding: 6px var(--pad) 22px;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 18px 30px -26px rgba(35,31,28,.5);
+    box-shadow: 0 18px 30px -26px rgba(0,0,0,.75);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
