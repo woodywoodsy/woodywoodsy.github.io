@@ -642,25 +642,28 @@ button{ font: inherit; color: inherit; }
   word-break: keep-all;
 }
 
-/* 사이즈별 가격 — 가격 바로 아래 세 칸 */
+/* 사이즈별 가격 — 가격 줄을 대신하는 세 칸 표.
+   한 줄 가격이 없는 작품에서는 이 표가 가격 자리를 이어받아
+   위 구분선과 여백을 스스로 갖는다. */
 .price-sizes{
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 16px 0 0;
+  margin: 34px 0 0;
+  padding-top: 18px;
   border-top: 1px solid var(--line-soft);
 }
 .price-sizes > div{
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 13px 10px 0 0;
+  padding: 0 10px 0 0;
 }
 .price-sizes > div + div{
   padding-left: 12px;
   border-left: 1px solid var(--line-soft);
 }
 .size-name{
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.4;
   letter-spacing: .04em;
   color: var(--ink-muted);
@@ -668,7 +671,7 @@ button{ font: inherit; color: inherit; }
 .size-price{
   font-family: var(--display);
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.45;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
