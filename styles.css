@@ -423,7 +423,7 @@ button{ font: inherit; color: inherit; }
   display: flex;
   flex-wrap: nowrap;
   gap: 8px;
-  margin: 0 0 clamp(14px, 1.8vw, 20px);
+  margin: 0 0 clamp(20px, 2.6vw, 32px);
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -478,92 +478,9 @@ button{ font: inherit; color: inherit; }
   }
 }
 
-/* ── work index · 텍스트 목차 ──────────────────────────── */
-.work-index{ margin-bottom: clamp(56px, 7.5vw, 100px); }
-
-.work-index-note{
-  margin: 0 0 clamp(12px, 1.5vw, 16px);
-  font-size: 13.5px;
-  line-height: 1.5;
-  letter-spacing: .01em;
-  color: var(--ink-muted);
-}
-
-/* one quiet column of rows on phones — 번호 · 작품명 · 가격 */
-.work-index-grid{
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  border-top: 1px solid var(--line-soft);
-}
-
-.work-card{
-  display: grid;
-  grid-template-columns: 2.4em minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 11px;
-  min-height: 50px;
-  padding: 12px 2px;
-  border-bottom: 1px solid var(--line-soft);
-  color: var(--ink);
-  transition: border-color .35s var(--ease);
-}
-.work-card[hidden]{ display: none; }
-.work-card:hover{ border-bottom-color: rgba(35,31,28,.34); }
-.work-card:hover .work-card-name{ color: var(--wood); }
-.work-card:hover .work-card-arrow{ transform: translateX(3px); color: var(--wood); }
-.work-card:focus-visible{
-  outline: 2px solid var(--wood);
-  outline-offset: 3px;
-}
-
-.work-card-no{
-  font-size: 12px;
-  line-height: 1.4;
-  letter-spacing: .12em;
-  color: var(--wood);
-  font-variant-numeric: tabular-nums;
-}
-
-.work-card-name{
-  font-family: var(--display);
-  font-size: 15.5px;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--ink);
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-
-.work-card-price{
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  white-space: nowrap;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-.work-card-arrow{
-  font-size: 12px;
-  color: rgba(107, 74, 49, .55);
-  transition: transform .35s var(--ease), color .35s var(--ease);
-}
-
-/* tablet and up: the same rows, set in two quiet columns */
-@media (min-width: 680px){
-  .work-index-grid{
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(30px, 4.2vw, 60px);
-  }
-  .work-card{ min-height: 54px; padding: 14px 2px; }
-  .work-card-name{ font-size: 16.5px; }
-}
-
 /* ── collection ──────────────────────────────────────────── */
 .collection-list{
-  border-top: 1px solid var(--line);
-  padding-top: clamp(52px, 6.5vw, 88px);
+  padding-top: clamp(10px, 1.6vw, 18px);
 }
 
 .collection{
@@ -723,6 +640,39 @@ button{ font: inherit; color: inherit; }
   letter-spacing: .005em;
   color: var(--ink-muted);
   word-break: keep-all;
+}
+
+/* 사이즈별 가격 — 가격 바로 아래 세 칸 */
+.price-sizes{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 0 0;
+  border-top: 1px solid var(--line-soft);
+}
+.price-sizes > div{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 10px 0 0;
+}
+.price-sizes > div + div{
+  padding-left: 12px;
+  border-left: 1px solid var(--line-soft);
+}
+.size-name{
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: .04em;
+  color: var(--ink-muted);
+}
+.size-price{
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .collection-desc{

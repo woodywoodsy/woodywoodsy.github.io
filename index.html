@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
 <link rel="preload" as="image" href="images/hero-main.jpg?v=5">
 </head>
 <body>
@@ -104,58 +104,6 @@
         <button class="cat" type="button" data-filter="spoon" data-label="스푼 · 종지" aria-pressed="false">스푼 · 종지</button>
       </div>
       <p class="sr-only" id="catsStatus" role="status" aria-live="polite">전체 작품을 보고 있습니다.</p>
-
-      <!-- 작품 목록: 텍스트 목차 -->
-      <div class="work-index" id="workIndex">
-        <p class="work-index-note">작품을 누르면 자세한 설명으로 이동합니다.</p>
-        <div class="work-index-grid" role="group" aria-label="작품 목록">
-          <a class="work-card" href="#work-01" data-category="tray">
-            <span class="work-card-no">01</span>
-            <span class="work-card-name">우드카빙 꽃 원목 쟁반</span>
-            <span class="work-card-price">300,000원<span class="work-card-arrow" aria-hidden="true">→</span></span>
-          </a>
-          <a class="work-card" href="#work-02" data-category="box">
-            <span class="work-card-no">02</span>
-            <span class="work-card-name">띠자개 호두나무 티박스</span>
-            <span class="work-card-price">200,000원<span class="work-card-arrow" aria-hidden="true">→</span></span>
-          </a>
-          <a class="work-card" href="#work-03" data-category="soban">
-            <span class="work-card-no">03</span>
-            <span class="work-card-name">원목 꽃 소반</span>
-            <span class="work-card-price">240,000원<span class="work-card-arrow" aria-hidden="true">→</span></span>
-          </a>
-          <a class="work-card" href="#work-04" data-category="cup">
-            <span class="work-card-no">04</span>
-            <span class="work-card-name">원목 컵 커버</span>
-            <span class="work-card-price">24,000원<span class="work-card-arrow" aria-hidden="true">→</span></span>
-          </a>
-          <a class="work-card" href="#work-05" data-category="box">
-            <span class="work-card-no">05</span>
-            <span class="work-card-name">꽃 육각 원목 합</span>
-            <span class="work-card-price">65,000원<span class="work-card-arrow" aria-hidden="true">→</span></span>
-          </a>
-          <a class="work-card" href="#work-06" data-category="cup">
-            <span class="work-card-no">06</span>
-            <span class="work-card-name">육각 자개 컵받침</span>
-            <span class="work-card-price">38,000원<span class="work-card-arrow" aria-hidden="true">→</span></span>
-          </a>
-          <a class="work-card" href="#work-07" data-category="vase">
-            <span class="work-card-no">07</span>
-            <span class="work-card-name">도트 원목 화병</span>
-            <span class="work-card-price">54,000원<span class="work-card-arrow" aria-hidden="true">→</span></span>
-          </a>
-          <a class="work-card" href="#work-08" data-category="spoon">
-            <span class="work-card-no">08</span>
-            <span class="work-card-name">나뭇가지 원목 스푼</span>
-            <span class="work-card-price">28,000원<span class="work-card-arrow" aria-hidden="true">→</span></span>
-          </a>
-          <a class="work-card" href="#work-09" data-category="spoon">
-            <span class="work-card-no">09</span>
-            <span class="work-card-name">꽃 원목 미니 종지</span>
-            <span class="work-card-price">22,000원<span class="work-card-arrow" aria-hidden="true">→</span></span>
-          </a>
-        </div>
-      </div>
 
       <div class="collection-list" id="collection">
 
@@ -256,18 +204,23 @@
           <p class="eyebrow">Collection 03</p>
           <h3 class="collection-title" id="c3-title">원목 꽃 소반</h3>
           <p class="collection-species">월넛(호두나무) · 밝은 수종 별도 문의</p>
-          <p class="price">240,000원</p>
+          <p class="price">300,000 ~ 400,000원</p>
+          <div class="price-sizes">
+            <div><span class="size-name">소 · 25cm</span><span class="size-price">300,000원</span></div>
+            <div><span class="size-name">중 · 35cm</span><span class="size-price">350,000원</span></div>
+            <div><span class="size-name">대 · 45cm</span><span class="size-price">400,000원</span></div>
+          </div>
           <p class="collection-desc">
-            꽃처럼 물결지는 상판 둘레를 살짝 세우고, 다리는 안쪽으로 부드럽게 굽혀 바닥을 넓게 받친 소반.
-            상판과 다리의 깎은 면을 손으로 다듬어, 빛이 드는 각도에 따라 나무 결이 은은하게 드러납니다.
-            차와 다과, 작은 그릇을 올려 두기 좋은 낮은 상입니다.
+            한국의 전통 호족반에서 영감을 얻고, 다리는 영국 퀸 앤 레그(Queen Anne leg) 양식을 응용해 만든 원목 꽃 소반입니다.
+            꽃 모양 상판과 부드럽게 굽은 다리 라인이 어우러져 차와 다과, 작은 그릇을 올려 두기 좋습니다.
           </p>
-          <p class="price-note">수종과 크기에 따라 가격이 달라질 수 있습니다.</p>
+          <p class="price-note">표시된 가격은 월넛 기준이며, 다른 수종은 별도로 안내드립니다.</p>
 
           <dl class="spec">
             <div><dt>수종</dt><dd>월넛(호두나무) · 밝은 수종 별도 문의</dd></div>
+            <div><dt>크기</dt><dd>소 지름 25cm · 중 지름 35cm · 대 지름 45cm</dd></div>
+            <div><dt>가격</dt><dd>소 300,000원 · 중 350,000원 · 대 400,000원</dd></div>
             <div><dt>제작</dt><dd>주문 후 한 점씩 수작업 제작</dd></div>
-            <div><dt>가격</dt><dd>240,000원</dd></div>
             <div><dt>문의</dt><dd>인스타그램 DM</dd></div>
           </dl>
 
@@ -298,10 +251,10 @@
           <p class="eyebrow">Collection 04</p>
           <h3 class="collection-title" id="c4-title">원목 컵 커버</h3>
           <p class="collection-species">메이플 · 월넛 · 체리 (꽃 · 나뭇가지 손잡이)</p>
-          <p class="price">24,000원</p>
+          <p class="price">25,000원</p>
           <p class="collection-desc">
             찻잔 위에 살짝 덮어 두는 작은 원목 뚜껑.
-            손잡이는 꽃과 나뭇가지 모양으로 하나씩 깎아, 같은 수종이라도 표정이 조금씩 다릅니다.
+            손잡이는 꽃과 나뭇가지 모양으로 하나씩 깎아, 같은 수종이라도 결이 조금씩 다릅니다.
             메이플은 밝고 담백하게, 월넛과 체리는 깊은 색으로 잔의 분위기를 따라갑니다.
           </p>
           <p class="price-note">개당 기준 · 수종과 손잡이 모양에 따라 달라질 수 있습니다.</p>
@@ -310,7 +263,7 @@
             <div><dt>수종</dt><dd>메이플 · 월넛 · 체리</dd></div>
             <div><dt>손잡이</dt><dd>꽃 · 나뭇가지</dd></div>
             <div><dt>제작</dt><dd>주문 후 한 점씩 수작업 제작</dd></div>
-            <div><dt>가격</dt><dd>24,000원</dd></div>
+            <div><dt>가격</dt><dd>25,000원</dd></div>
             <div><dt>문의</dt><dd>인스타그램 DM</dd></div>
           </dl>
 
@@ -378,7 +331,7 @@
           <p class="eyebrow">Collection 06</p>
           <h3 class="collection-title" id="c6-title">육각 자개 컵받침</h3>
           <p class="collection-species">호두나무(월넛) · 천연 꽃자개</p>
-          <p class="price">38,000원</p>
+          <p class="price">70,000원</p>
           <p class="collection-desc">
             육각으로 깎은 호두나무 테두리 안에 천연 꽃자개를 한 조각씩 채워 넣은 컵받침.
             자개는 빛이 드는 각도에 따라 푸른빛과 은은한 자줏빛으로 색이 옮겨 가고,
@@ -390,7 +343,7 @@
           <dl class="spec">
             <div><dt>수종</dt><dd>호두나무(월넛) · 천연 꽃자개</dd></div>
             <div><dt>제작</dt><dd>주문 후 한 점씩 수작업 제작</dd></div>
-            <div><dt>가격</dt><dd>38,000원</dd></div>
+            <div><dt>가격</dt><dd>70,000원</dd></div>
             <div><dt>문의</dt><dd>인스타그램 DM</dd></div>
           </dl>
 
@@ -635,6 +588,6 @@
   <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 사진">&#8250;</button>
 </div>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>

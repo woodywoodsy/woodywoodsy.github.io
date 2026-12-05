@@ -55,7 +55,6 @@
   /* ── collection categories ────────────────────────────── */
   var cats = document.getElementById('cats');
   var catItems = Array.prototype.slice.call(document.querySelectorAll('.collection-item'));
-  var workCards = Array.prototype.slice.call(document.querySelectorAll('.work-card'));
   var catStatus = document.getElementById('catsStatus');
 
   function markFirstVisible() {
@@ -66,13 +65,6 @@
     });
   }
 
-  /* the text index mirrors the filter: hidden rows drop out of the list */
-  function syncWorkCards(key) {
-    workCards.forEach(function (card) {
-      card.hidden = !(key === 'all' || card.getAttribute('data-category') === key);
-    });
-  }
-
   function filterCollection(key, label) {
     catItems.forEach(function (item) {
       var on = key === 'all' || item.getAttribute('data-category') === key;
@@ -80,7 +72,6 @@
       if (on) item.classList.add('is-visible');
     });
     markFirstVisible();
-    syncWorkCards(key);
 
     var buttons = cats.querySelectorAll('.cat');
     Array.prototype.forEach.call(buttons, function (btn) {
@@ -94,7 +85,6 @@
 
   if (cats && catItems.length) {
     markFirstVisible();
-    syncWorkCards('all');
     cats.addEventListener('click', function (e) {
       var btn = e.target.closest('.cat');
       if (!btn) return;
