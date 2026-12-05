@@ -794,41 +794,20 @@ button{ font: inherit; color: inherit; }
   clip-path: inset(0);
 }
 
-/* ── studio ──────────────────────────────────────────────── */
-.section-studio{
-  background: var(--paper-warm);
-  border-block: 1px solid var(--line-soft);
-}
-
-.studio-inner{
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(34px, 4.5vw, 72px);
-}
-
-.studio-body{ max-width: 620px; }
-.studio-body p{
-  margin: 0 0 24px;
-  color: var(--ink-soft);
-  font-size: 16.5px;
-  line-height: 1.8;
-  word-break: keep-all;
-}
-.studio-body p:last-child{ margin-bottom: 0; }
-
-.studio-points{
+/* ── making points (about) ──────────────────────────────── */
+.about-points{
   list-style: none;
-  margin: 0;
+  margin: clamp(56px, 7vw, 96px) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
 }
-.studio-points li{
+.about-points li{
   padding: 26px 0;
   border-top: 1px solid var(--line);
 }
-.studio-points li:last-child{ border-bottom: 1px solid var(--line); }
-.studio-points .num{
+.about-points li:last-child{ border-bottom: 1px solid var(--line); }
+.about-points .num{
   display: block;
   font-size: 13px;
   font-weight: 500;
@@ -836,7 +815,7 @@ button{ font: inherit; color: inherit; }
   color: var(--wood);
   margin-bottom: 10px;
 }
-.studio-points strong{
+.about-points strong{
   display: block;
   font-family: var(--display);
   font-weight: 700;
@@ -845,7 +824,7 @@ button{ font: inherit; color: inherit; }
   color: var(--ink);
   margin-bottom: 8px;
 }
-.studio-points p{
+.about-points p{
   margin: 0;
   font-size: 15.5px;
   line-height: 1.7;
@@ -894,6 +873,8 @@ button{ font: inherit; color: inherit; }
     margin-top: 0;
     max-width: 620px;
   }
+  /* 세 가지 만드는 방식은 두 단 폭을 다 써서 한 줄에 눕힌다 */
+  .about-points{ grid-column: 1 / -1; }
 }
 
 .about-block + .about-block{
@@ -1033,6 +1014,7 @@ button{ font: inherit; color: inherit; }
   letter-spacing: .12em;
   line-height: 1.7;
   text-transform: uppercase;
+  text-wrap: balance;
   color: #D8D0C6;
 }
 
@@ -1128,14 +1110,14 @@ body.lb-open{ overflow: hidden; }
 
 /* ── responsive ──────────────────────────────────────────── */
 @media (min-width: 680px){
-  .studio-points{ grid-template-columns: repeat(3, 1fr); }
-  .studio-points li{
+  .about-points{ grid-template-columns: repeat(3, 1fr); }
+  .about-points li{
     border-top: 1px solid var(--line);
     border-bottom: 0;
     padding: 26px clamp(16px,2.4vw,32px) 30px 0;
   }
-  .studio-points li:last-child{ border-bottom: 0; }
-  .studio-points li + li{ border-left: 1px solid var(--line); padding-left: clamp(16px,2.4vw,32px); }
+  .about-points li:last-child{ border-bottom: 0; }
+  .about-points li + li{ border-left: 1px solid var(--line); padding-left: clamp(16px,2.4vw,32px); }
 }
 
 @media (min-width: 900px){
@@ -1177,13 +1159,6 @@ body.lb-open{ overflow: hidden; }
   }
   .detail-row.is-flipped .detail-figure{ order: 2; }
   .detail-copy{ max-width: 46ch; }
-
-  .studio-inner{
-    grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
-    align-items: start;
-  }
-  .studio-body{ grid-column: 2; }
-  .studio-points{ grid-column: 1 / -1; margin-top: clamp(20px, 3vw, 44px); }
 }
 
 /* the quiet vertical margin note needs a real left margin to sit in,
@@ -1204,7 +1179,7 @@ body.lb-open{ overflow: hidden; }
    The desktop two-column grid above is left untouched. */
 @media (max-width: 899px){
   /* anchored sections land just under the fixed header instead of against it */
-  #work, #studio, #about, #contact{ scroll-margin-top: 30px; }
+  #work, #about, #contact{ scroll-margin-top: 30px; }
 
   .hero{
     padding-top: 104px;
