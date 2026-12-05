@@ -19,7 +19,6 @@
   --wood-soft:  rgba(217,184,146,.22);
   --line:       rgba(239,236,230,.14);
   --line-soft:  rgba(239,236,230,.09);
-  --hairline:   rgba(239,236,230,.10);  /* photo edge, straight and quiet */
 
   --display: "Gowun Batang", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
   --sans:    "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -338,10 +337,10 @@ button{ font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
-/* frameless photo: no mat, no border, no box-shadow. The edge fade that
-   dissolved the studio sweep into the light paper would read as a hazy
-   halo on the dark ground, so the photo is a clean straight-edged block
-   with a whisper of a hairline to define the near-dark edges. */
+/* frameless photo: no mat, no border, no box-shadow — the studio sweep of the
+   photo is graded to the page, and a soft edge fade lets it dissolve into the
+   ground instead of stopping at a line. Every photo on the page carries the
+   same fade, so the frames read as one family. */
 .frame{
   position: relative;
   height: clamp(280px, 40vh, 480px);
@@ -349,8 +348,16 @@ button{ font: inherit; color: inherit; }
   padding: 0;
   border: 0;
   box-shadow: none;
-  outline: 1px solid var(--hairline);
-  outline-offset: -1px;
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 9%),
+    linear-gradient(to top, rgba(0,0,0,0) 0, #000 9%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 9%),
+    linear-gradient(to top, rgba(0,0,0,0) 0, #000 9%);
+  mask-composite: intersect;
 }
 .frame img{
   width: 100%;
@@ -506,8 +513,14 @@ button{ font: inherit; color: inherit; }
   box-shadow: none;
   overflow: hidden;
   cursor: zoom-in;
-  outline: 1px solid var(--hairline);
-  outline-offset: -1px;
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
+  mask-composite: intersect;
 }
 .media-main img{
   width: 100%;
@@ -538,8 +551,14 @@ button{ font: inherit; color: inherit; }
   background: none;
   overflow: hidden;
   cursor: zoom-in;
-  outline: 1px solid var(--hairline);
-  outline-offset: -1px;
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
+  mask-composite: intersect;
 }
 .thumbs img{
   width: 100%;
@@ -564,10 +583,19 @@ button{ font: inherit; color: inherit; }
 .thumbs.thumbs-portrait img{ aspect-ratio: 4 / 5; }
 
 /* Collection 03 — the flower rim sits close to both edges of the frame,
-   so this photo is shown whole: no edge fade, no crop, at any size. */
+   so this photo is shown whole: no crop, and the edge fade is held to a
+   gentle 5% here so the outer petals soften into the ground instead of
+   being eaten by the mask. */
 .media-main.media-soban{
-  outline: none;
   background: var(--paper-mat);
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
+  mask-composite: intersect;
 }
 .media-main.media-soban img{
   aspect-ratio: 1080 / 1304;
@@ -576,6 +604,16 @@ button{ font: inherit; color: inherit; }
 }
 .media-main.media-soban:hover img{ transform: none; }
 
+.thumbs.thumbs-soban button{
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 5%, #000 95%, rgba(0,0,0,0) 100%);
+  mask-composite: intersect;
+}
 .thumbs.thumbs-soban img{
   aspect-ratio: 1 / 1;
   object-fit: contain;
@@ -754,16 +792,21 @@ button{ font: inherit; color: inherit; }
   background: none;
   overflow: hidden;
   cursor: zoom-in;
-  outline: 1px solid var(--hairline);
-  outline-offset: -1px;
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
+  mask-composite: intersect;
 }
 .detail-media img{
   width: 100%;
   height: auto;
 }
 
-/* the 1px photo hairline above is also an `outline`, and it would otherwise
-   beat the keyboard focus ring on these buttons — the focus ring wins here */
+/* the keyboard focus ring on the photo buttons sits outside the fade */
 .media-main:focus-visible,
 .thumbs button:focus-visible,
 .detail-media:focus-visible{
@@ -823,6 +866,18 @@ button{ font: inherit; color: inherit; }
   width: 6px;
   height: 1px;
   background: var(--wood-soft);
+}
+
+/* Edge-faded photo boxes (mask). The legacy -webkit-mask-composite keyword can
+   let a masked element paint over its overflow area in some Chromium builds,
+   so the box is clipped to its own border box as well: the soft fade stays
+   inside the column (Collection 02's side photo showed a faint spill). */
+.frame,
+.media-main,
+.thumbs button,
+.detail-media{
+  -webkit-clip-path: inset(0);
+  clip-path: inset(0);
 }
 
 /* ── making points (about) ──────────────────────────────── */
