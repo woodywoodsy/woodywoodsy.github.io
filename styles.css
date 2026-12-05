@@ -511,7 +511,7 @@ button{ font: inherit; color: inherit; }
   border: 0;
   background: none;
   box-shadow: none;
-  overflow: hidden;
+  overflow: visible;
   cursor: zoom-in;
 }
 .media-main img{
@@ -549,7 +549,7 @@ button{ font: inherit; color: inherit; }
   padding: 0;
   border: 0;
   background: none;
-  overflow: hidden;
+  overflow: visible;
   cursor: zoom-in;
 }
 .thumbs img{
@@ -789,7 +789,7 @@ button{ font: inherit; color: inherit; }
   padding: 0;
   border: 0;
   background: none;
-  overflow: hidden;
+  overflow: visible;
   cursor: zoom-in;
 }
 .detail-media img{
