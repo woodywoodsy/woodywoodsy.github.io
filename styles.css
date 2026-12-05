@@ -977,38 +977,6 @@ button{ font: inherit; color: inherit; }
 }
 .about-statement + .about-body{ margin-top: 32px; }
 
-.about-list{
-  list-style: none;
-  margin: clamp(32px, 4vw, 46px) 0 0;
-  padding: 0;
-}
-.about-list li{
-  position: relative;
-  padding: 13px 0 13px 22px;
-  border-bottom: 1px solid var(--line-soft);
-  font-size: 15.8px;
-  line-height: 1.7;
-  color: var(--ink-body);
-  word-break: keep-all;
-}
-.about-list li:first-child{ border-top: 1px solid var(--line-soft); }
-.about-list li::before{
-  content: "·";
-  position: absolute;
-  left: 3px;
-  top: 13px;
-  color: var(--wood);
-  font-weight: 700;
-}
-
-.about-note{
-  margin: 26px 0 0;
-  font-size: 13.5px;
-  line-height: 1.7;
-  letter-spacing: .01em;
-  color: var(--ink-muted);
-  word-break: keep-all;
-}
 
 /* ── contact ─────────────────────────────────────────────── */
 .section-contact{
