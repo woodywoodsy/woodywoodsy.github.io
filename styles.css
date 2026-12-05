@@ -1,13 +1,13 @@
 /* ============================================================
    우디우시 WOODY_WOODSY
-   dark gallery · deep sumi ground #1E1B18 · warm chalk ink #EFECE6
+   dark gallery · soft sumi ground #2C2824 · warm chalk ink #EFECE6
    v3 · theme 2 (dark) applied from render-work/theme-preview/dark.css
    ============================================================ */
 
 :root{
-  --paper:      #1E1B18;   /* page ground — deep sumi          */
-  --paper-warm: #26221E;   /* secondary / contact / letterbox  */
-  --paper-mat:  #26221E;   /* photo letterbox mat              */
+  --paper:      #2C2824;   /* page ground — soft sumi (raised) */
+  --paper-warm: #342F2A;   /* secondary / contact / letterbox  */
+  --paper-mat:  #342F2A;   /* photo letterbox mat              */
 
   /* text — warm chalk on the dark ground, no faded low-opacity ink */
   --ink:        #EFECE6;   /* headings, prices, key lines   ~14:1 */
@@ -19,6 +19,13 @@
   --wood-soft:  rgba(217,184,146,.22);
   --line:       rgba(239,236,230,.14);
   --line-soft:  rgba(239,236,230,.09);
+
+  /* photo grade — the studio sweep behind every piece is pulled off pure
+     white to a deeper, warmer misaek (oatmeal / hanji) so the photos sit
+     in the dark room instead of glaring out of it. Wood tones keep their
+     own colour: the small saturate lift gives back what sepia takes. */
+  --photo-grade:       brightness(.83) sepia(.26) saturate(1.15) contrast(1.02);
+  --photo-grade-light: brightness(.88) sepia(.22) saturate(1.12);
 
   --display: "Gowun Batang", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
   --sans:    "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -172,7 +179,7 @@ button{ font: inherit; color: inherit; }
   transition: background .5s var(--ease), box-shadow .5s var(--ease);
 }
 .site-head.is-stuck{
-  background: rgba(30,27,24,.92);
+  background: rgba(44,40,36,.94);
   backdrop-filter: blur(18px) saturate(115%);
   -webkit-backdrop-filter: blur(18px) saturate(115%);
   box-shadow: 0 1px 0 var(--line);
@@ -354,7 +361,7 @@ button{ font: inherit; color: inherit; }
   height: 100%;
   object-fit: cover;
   object-position: 100% 58%;
-  filter: none;
+  filter: var(--photo-grade);
   -webkit-mask-image:
     linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%),
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 9%),
@@ -519,7 +526,7 @@ button{ font: inherit; color: inherit; }
   aspect-ratio: 3 / 4;
   object-fit: cover;
   transition: transform 1.4s var(--ease);
-  filter: none;
+  filter: var(--photo-grade);
   -webkit-mask-image:
     linear-gradient(to right, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%),
     linear-gradient(to bottom, rgba(0,0,0,0) 0, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
@@ -880,6 +887,7 @@ button{ font: inherit; color: inherit; }
 .detail-media img{
   -webkit-clip-path: inset(0);
   clip-path: inset(0);
+  filter: var(--photo-grade);
 }
 
 /* ── making points (about) ──────────────────────────────── */
@@ -1015,7 +1023,7 @@ button{ font: inherit; color: inherit; }
 
 /* ── contact ─────────────────────────────────────────────── */
 .section-contact{
-  background: #26221E;
+  background: #342F2A;
   border-top: 1px solid rgba(239,236,230,.10);
   color: #FAF8F4;
   text-align: center;
@@ -1112,7 +1120,7 @@ button{ font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(24,20,17,.97);
+  background: rgba(26,22,19,.985);
   padding: clamp(16px, 4vw, 56px);
 }
 .lightbox[hidden]{ display: none; }
@@ -1129,6 +1137,7 @@ button{ font: inherit; color: inherit; }
   max-width: 100%;
   max-height: 78vh;
   object-fit: contain;
+  filter: var(--photo-grade-light);
   box-shadow: 0 40px 80px -40px rgba(0,0,0,.8);
 }
 .lb-figure figcaption{
