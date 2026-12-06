@@ -96,7 +96,7 @@ button{ font: inherit; color: inherit; }
   margin: 0;
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-size: clamp(1.22rem, 5vw, 1.32rem);
   line-height: 1.45;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -1087,6 +1087,10 @@ body.lb-open{ overflow: hidden; }
 
 /* ── responsive ──────────────────────────────────────────── */
 @media (min-width: 900px){
+  /* 섹션 제목은 작가 소개 제목(1.16~1.25rem)보다 한 단계만 크게, 담백하게 */
+  .section-title{
+    font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+  }
   .hero-inner{
     grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
     gap: clamp(48px, 6vw, 88px);
