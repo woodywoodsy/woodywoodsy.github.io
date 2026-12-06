@@ -955,7 +955,7 @@ button{ font: inherit; color: inherit; }
     font-size: clamp(1.42rem, 1.85vw, 1.62rem);
   }
   .about-flow{
-    margin-top: clamp(24px, 2.2vw, 34px);
+    margin-top: clamp(32px, 2.85vw, 44px);
     max-width: 620px;
   }
   /* 세 가지 만드는 방식은 두 단 폭을 다 써서 한 줄에 눕힌다 */
