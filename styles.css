@@ -4,6 +4,18 @@
    v2 · readability pass: crisp ink, larger type, solid weights
    ============================================================ */
 
+/* 글씨체 — 제목 마루부리 명조, 본문 수트 (2026-12-15 진님이 고른 2안)
+   마루부리는 패밀리명이 굵기별로 갈라져(MaruBuri / MaruBuriLight / MaruBuriSemiBold)
+   그대로 링크하면 굵기 매핑이 안 되므로 @font-face 로 하나로 묶었다. */
+@font-face{ font-family:'MaruBuri'; font-weight:300; font-display:swap;
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Light.woff2) format('woff2'); }
+@font-face{ font-family:'MaruBuri'; font-weight:400; font-display:swap;
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format('woff2'); }
+@font-face{ font-family:'MaruBuri'; font-weight:600; font-display:swap;
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format('woff2'); }
+@font-face{ font-family:'MaruBuri'; font-weight:700; font-display:swap;
+  src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format('woff2'); }
+
 :root{
   --paper:      #F7F5F0;
   --paper-warm: #F1EDE4;
@@ -20,8 +32,10 @@
   --line:       rgba(35,31,28,.16);
   --line-soft:  rgba(35,31,28,.10);
 
-  --display: "Gowun Batang", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
-  --sans:    "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* 글씨체 — 제목 마루부리, 본문 수트(SUIT). 제목은 Regular(400)로 두어
+     명조가 가짜 볼드로 두꺼워지지 않게 한다. 시스템 폰트는 폴백만. */
+  --display: "MaruBuri", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  --sans:    "SUIT", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
   --shell: 1180px;
   --pad: clamp(22px, 5.2vw, 64px);
@@ -95,10 +109,10 @@ button{ font: inherit; color: inherit; }
 .section-title{
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(1.22rem, 5vw, 1.32rem);
   line-height: 1.45;
-  letter-spacing: -0.015em;
+  letter-spacing: 0em;
   color: var(--ink);
   word-break: keep-all;
 }
@@ -192,7 +206,7 @@ button{ font: inherit; color: inherit; }
 }
 .wordmark-kr{
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 22px;
   letter-spacing: .12em;
   color: var(--ink);
@@ -290,10 +304,10 @@ button{ font: inherit; color: inherit; }
 .hero-title{
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(1.6rem, 2.4vw, 2.15rem);
   line-height: 1.5;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em;
   color: var(--ink);
   word-break: keep-all;
 }
@@ -618,10 +632,10 @@ button{ font: inherit; color: inherit; }
 .collection-title{
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(1.55rem, 2.8vw, 2.1rem);
   line-height: 1.45;
-  letter-spacing: -0.015em;
+  letter-spacing: 0em;
   color: var(--ink);
   word-break: keep-all;
 }
@@ -760,7 +774,7 @@ button{ font: inherit; color: inherit; }
 .detail-title{
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(1.3rem, 2.1vw, 1.62rem);
   line-height: 1.5;
   letter-spacing: -0.01em;
@@ -826,7 +840,7 @@ button{ font: inherit; color: inherit; }
 .detail-subtitle{
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(1.08rem, 1.5vw, 1.24rem);
   line-height: 1.6;
   letter-spacing: -0.005em;
@@ -886,7 +900,7 @@ button{ font: inherit; color: inherit; }
 .about-title{
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(1.12rem, 4.6vw, 1.18rem);
   line-height: 1.55;
   letter-spacing: -0.015em;
@@ -949,7 +963,7 @@ button{ font: inherit; color: inherit; }
 .contact-title{
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(1.7rem, 3.6vw, 2.6rem);
   line-height: 1.55;
   letter-spacing: -0.015em;
