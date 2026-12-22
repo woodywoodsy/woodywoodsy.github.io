@@ -42,6 +42,10 @@
 
   --shell: 1180px;
   --pad: clamp(22px, 5.2vw, 64px);
+  /* 좌우 여백 — 노치·둥근 모서리 있는 폰(가로 회전 포함)에서는 안전 영역만큼 더 띄운다.
+     일반 브라우저에서는 env()가 0이라 기존 --pad와 똑같다. */
+  --pad-l: max(var(--pad), env(safe-area-inset-left, 0px));
+  --pad-r: max(var(--pad), env(safe-area-inset-right, 0px));
   --ease: cubic-bezier(.22,.61,.36,1);
 }
 
@@ -89,6 +93,8 @@ button{ font: inherit; color: inherit; }
   max-width: var(--shell);
   margin-inline: auto;
   padding-inline: var(--pad);
+  padding-left: var(--pad-l);
+  padding-right: var(--pad-r);
 }
 
 .skip{
@@ -189,6 +195,7 @@ button{ font: inherit; color: inherit; }
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
+  padding-top: env(safe-area-inset-top, 0px);
   transition: background .5s var(--ease), box-shadow .5s var(--ease);
 }
 .site-head.is-stuck{
@@ -297,6 +304,8 @@ button{ font: inherit; color: inherit; }
 .hero{
   position: relative;
   padding-top: clamp(116px, 17vh, 178px);
+  /* 모바일 주소창이 켜져 있을 때는 svh(보이는 화면) 기준으로 잡아 첫 화면이 밀리지 않게 */
+  padding-top: clamp(116px, 17svh, 178px);
   padding-bottom: clamp(48px, 7vw, 92px);
 }
 
@@ -358,6 +367,7 @@ button{ font: inherit; color: inherit; }
   display: none;
   position: absolute;
   top: clamp(150px, 24vh, 250px);
+  top: clamp(150px, 24svh, 250px);
   right: clamp(10px, 1.8vw, 26px);
   margin: 0;
   writing-mode: vertical-rl;
@@ -374,6 +384,7 @@ button{ font: inherit; color: inherit; }
 .frame{
   position: relative;
   height: clamp(280px, 40vh, 480px);
+  height: clamp(280px, 40svh, 480px);
   background: none;
   padding: 0;
   border: 0;
@@ -504,8 +515,9 @@ button{ font: inherit; color: inherit; }
 /* on phones the strip runs edge to edge so the chips can slide past the page padding */
 @media (max-width: 899px){
   .cats{
-    margin-inline: calc(var(--pad) * -1);
-    padding: 2px var(--pad) 3px;
+    margin-left: calc(var(--pad-l) * -1);
+    margin-right: calc(var(--pad-r) * -1);
+    padding: 2px var(--pad-r) 3px var(--pad-l);
     /* a chip that runs off the edge fades instead of being cut hard */
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 18px), transparent 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 18px), transparent 100%);
@@ -1128,6 +1140,7 @@ body.lb-open{ overflow: hidden; }
   }
   .hero-figure .frame{
     height: clamp(340px, 46vh, 520px);
+    height: clamp(340px, 46svh, 520px);
   }
   .collection{
     grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
@@ -1154,6 +1167,13 @@ body.lb-open{ overflow: hidden; }
   .detail-copy{ max-width: 46ch; }
 }
 
+/* 태블릿 세로(600~899px) — 작품은 1단으로 쌓되, 사진 폭을 노트북(≈520px) 수준으로 묶어
+   768px에서 688px 사진이 화면을 다 덮던 편차를 없앤다. 머리글·탭과 왼쪽 선이 그대로 맞는다. */
+@media (min-width: 600px) and (max-width: 899px){
+  .collection-media,
+  .collection-copy{ max-width: 560px; }
+}
+
 /* the quiet vertical margin note needs a real left margin to sit in,
    so it returns only when the shell leaves one */
 @media (min-width: 1180px){
@@ -1175,7 +1195,7 @@ body.lb-open{ overflow: hidden; }
   #work, #about, #contact{ scroll-margin-top: 30px; }
 
   .hero{
-    padding-top: 104px;
+    padding-top: calc(104px + env(safe-area-inset-top, 0px));
     padding-bottom: clamp(36px, 7vw, 64px);
   }
   .hero-inner{
@@ -1223,10 +1243,10 @@ body.lb-open{ overflow: hidden; }
 @media (max-width: 759px){
   .nav{
     position: fixed;
-    inset: 80px 0 auto;
+    inset: calc(80px + env(safe-area-inset-top, 0px)) 0 auto;
     flex-direction: column;
     gap: 0;
-    padding: 6px var(--pad) 22px;
+    padding: 6px var(--pad-r) 22px var(--pad-l);
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     box-shadow: 0 18px 30px -26px rgba(35,31,28,.5);
@@ -1258,9 +1278,14 @@ body.lb-open{ overflow: hidden; }
   .spec > div{ grid-template-columns: 64px 1fr; gap: 14px; }
 }
 
+/* 360px 폭 폰에서도 390·430처럼 버튼 두 개가 한 줄에 서도록 글자·여백만 살짝 줄인다.
+   340px 미만의 아주 좁은 폰에서만 두 줄로 나눈다. */
 @media (max-width: 379px){
+  .hero-actions .btn{ padding-inline: 8px; font-size: 14px; letter-spacing: .02em; }
+}
+@media (max-width: 339px){
   .hero-copy > .hero-actions{ flex-wrap: wrap; }
-  .hero-copy > .hero-actions .btn{ flex: 1 1 100%; }
+  .hero-copy > .hero-actions .btn{ flex: 1 1 100%; padding-inline: 12px; font-size: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce){
