@@ -213,24 +213,18 @@ button{ font: inherit; color: inherit; }
   min-height: 80px;
 }
 
+/* 로고는 텍스트 대신 이미지로 표시한다 (2026-12-22 진님 요청 — 기기·브라우저마다
+   글씨체가 달라 보이지 않도록, MaruBuri 400 + SUIT 500 웹폰트로 렌더링한 4배 PNG).
+   .wordmark-img 원본은 597×160px, 40px 높이로 표시하면 예전 텍스트 블록(149.2×40)과 같은 크기다. */
 .wordmark{
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  line-height: 1;
+  display: block;
+  line-height: 0;
 }
-.wordmark-kr{
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 22px;
-  letter-spacing: .12em;
-  color: var(--ink);
-}
-.wordmark-en{
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: .2em;
-  color: var(--ink-muted);
+.wordmark-img{
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: none;
 }
 
 .nav{
@@ -344,22 +338,21 @@ button{ font: inherit; color: inherit; }
   position: relative;
 }
 
-/* instagram-style wordmark, small and quiet on the walnut tray */
-.hero-mark{
+/* instagram-style wordmark, small and quiet on the walnut tray
+   PNG rendered from SUIT 500 at 4x (#F7F1E6 크림색 + 약한 그림자), 사방 6px 투명 여백이 있어
+   원본 556×94px을 23.5px 높이로 두면 예전 텍스트 상자(127.09×11.5)와 중심이 똑같다. */
+.hero-mark-img{
   position: absolute;
   left: 50%;
   top: 47%;
   transform: translate(-50%, -50%);
-  font-family: var(--sans);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .16em;
-  line-height: 1;
-  color: #F7F1E6;
+  display: block;
+  height: 23.5px;
+  width: auto;
+  max-width: none;
   opacity: .88;
   pointer-events: none;
-  white-space: nowrap;
-  text-shadow: 0 1px 3px rgba(24,18,12,.38);
+  user-select: none;
 }
 
 /* vertical accent — quiet Japanese margin note */
