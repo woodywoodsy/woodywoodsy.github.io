@@ -17,6 +17,9 @@
   src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format('woff2'); }
 
 :root{
+  /* 어떤 브라우저·다크 모드에서도 미색 배경 고정 (강제 다크 반전 방지) */
+  color-scheme: only light;
+
   --paper:      #F7F5F0;
   --paper-warm: #F1EDE4;
   --paper-mat:  #FBFAF7;
@@ -44,7 +47,12 @@
 
 *,*::before,*::after{ box-sizing: border-box; }
 
-html{ -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html{
+  color-scheme: only light;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+}
 
 body{
   margin: 0;
